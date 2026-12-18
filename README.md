@@ -32,7 +32,7 @@ EFR and IFR levels are inches above the datum plate. The program prints safe fil
 - **Administrator** prints the current menu.
 - `Product.txt` stores product number, quantity on hand, description, and price.
 
-Run it with the working directory set to `point-of-sale/`. The program opens the product file as `product.txt`. On Windows that name matches `Product.txt`.
+Run it with the working directory set to `point-of-sale/`. The program opens the product file as `product.txt`. On Windows that name matches `Product.txt`. Finished orders are written to `invoice.txt` in that same folder.
 
 ### Freight Charges — `freight-charges/`
 
@@ -46,14 +46,15 @@ Run it with the working directory set to `point-of-sale/`. The program opens the
 
 Each C++ program is a single file. It reads from the keyboard and writes to the screen.
 
-### Visual Studio
+### Visual Studio 2022
 
-1. **File → New → Project → Empty Project** (C++).
-2. Add that folder's `.cpp` file to the project.
-3. For Point of Sale, set **Debugging → Working Directory** to the `point-of-sale` folder so `Product.txt` is found.
-4. Build and run with **F5** (debug) or **Ctrl+F5** (run without debugging).
+Open `cpp-programs.sln` in Visual Studio 2022 (v17.x). The solution has one console project per program. `tank-alarm-calculator` is listed first, so it is the startup project when you open the solution.
 
-`.gitignore` keeps Visual Studio build output out of the repository: `.vs/`, `x64/`, `x86/`, `Debug/`, `Release/`, `*.exe`, `*.obj`, `*.pdb`, `*.ilk`, `*.tlog`, `*.user`, `*.suo`, `*.ipch`, and the usual related files. Solution and project files (`*.sln`, `*.vcxproj`) are not ignored.
+To run a different program, right-click that project in **Solution Explorer**, choose **Set as Startup Project**, then click **Local Windows Debugger** (the green Play button).
+
+The debugger working directory is `$(ProjectDir)`, the folder that contains the `.vcxproj`. That is Visual Studio's default when no `.vcxproj.user` overrides it, and the Point of Sale project sets **Debugging → Working Directory** to `$(ProjectDir)` so `Product.txt` and `invoice.txt` resolve in `point-of-sale/`.
+
+`.gitignore` tracks `cpp-programs.sln`, `*.vcxproj`, and `*.vcxproj.filters`. It ignores `.vcxproj.user`, `.vs/`, `x64/`, `x86/`, `Debug/`, `Release/`, and build output (`*.exe`, `*.obj`, `*.pdb`, `*.ilk`, `*.tlog`, `*.suo`, `*.ipch`, and related files).
 
 ### g++
 

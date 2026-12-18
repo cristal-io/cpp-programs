@@ -1,5 +1,6 @@
 # Visual Studio C++ build output, caches, and user-specific files.
-# Project files (*.sln, *.vcxproj) are kept so a solution can be committed.
+# Tracked: *.sln, *.vcxproj, *.vcxproj.filters
+# Ignored: .vcxproj.user (via *.user), .vs/, x64/, x86/, Debug/, Release/, and build outputs.
 
 # User-specific files
 *.rsuser
