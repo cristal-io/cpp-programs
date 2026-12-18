@@ -1,0 +1,4 @@
+# Keep Visual Studio solution and project files as CRLF in the repository.
+*.sln -text
+*.vcxproj -text
+*.vcxproj.filters -text

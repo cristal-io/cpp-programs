@@ -1,0 +1,4 @@
+101 15 Enchilada 1.00
+102 20 Taco      2.50
+103 50 Burrito   5.00
+104 20 Tamale    2.50
